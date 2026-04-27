@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cre:200123</title>
+    <style>
+        :root {
+            --bg: #ffdeeb;
+            --env: #ffffff;
+            --bow: #ff85a1;
+        }
+
+        body {
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: var(--bg);
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            overflow: hidden;
+        }
+
+        /* 🧸 Gấu đưa thư */
+        .bear-box {
+            position: absolute;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 100;
+            left: -150px;
+            animation: bearIn 3.5s ease-in-out forwards;
+        }
+        @keyframes bearIn {
+            0% { left: -150px; opacity: 1; }
+            40% { left: 50%; transform: translateX(-50%); opacity: 1; }
+            80% { left: 50%; transform: translateX(-50%) translateY(-20px); opacity: 1; }
+            100% { left: 50%; transform: translateX(-50%) scale(0); opacity: 0; }
+        }
+
+        /* ✉️ Container phong thư */
+        .main-container {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            perspective: 1000px;
+            animation: fadeIn 0.8s 3.5s forwards;
+            position: relative;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); display: flex; }
+        }
+
+        .envelope {
+            position: relative;
+            width: 300px;
+            height: 200px;
+            background: var(--env);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .flap {
+            position: absolute;
+            top: 0; left: 0;
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            border-top: 110px solid #f0f0f0;
+            z-index: 15;
+            transform-origin: top;
+            transition: transform 0.6s ease-in-out;
+        }
+
+        .bow {
+            position: absolute;
+            top: 45%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 40px; height: 25px;
+            background: var(--bow);
+            border-radius: 5px;
+            z-index: 16;
+            transition: 0.3s;
+        }
+        .bow::before, .bow::after {
+            content: ""; position: absolute;
+            width: 30px; height: 30px;
+            background: var(--bow);
+            border-radius: 50%; top: -10px;
+        }
+        .bow::before { left: -20px; }
+        .bow::after { right: -20px; }
+
+        /* 📄 Tờ giấy trắng - Đã chỉnh lại để không bị mất chữ */
+        .letter {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            width: 320px;
+            height: auto;
+            max-height: 85vh;
+            background: white;
+            padding: 30px;
+            box-sizing: border-box;
+            z-index: 20;
+            opacity: 0;
+            transition: all 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border-radius: 12px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+            overflow-y: auto; /* Cho phép cuộn nếu màn hình quá nhỏ */
+        }
+
+        .letter-text {
+            font-size: 15.5px;
+            color: #444;
+            line-height: 1.8;
+            text-align: center;
+            margin: 0;
+            font-weight: 500;
+        }
+
+        /* Hiệu ứng khi mở */
+        .open .flap { transform: rotateX(180deg); z-index: 1; }
+        .open .bow { opacity: 0; }
+        .open .letter {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        /* 🌬️ Hiệu ứng vỡ tan trôi về bên phải như gió thổi */
+        .shatter-away {
+            animation: shatterRight 1.2s ease-in forwards;
+            pointer-events: none;
+        }
+
+        @keyframes shatterRight {
+            0% { transform: translate(-50%, -50%) rotate(0); opacity: 1; }
+            100% { transform: translate(800px, -300px) rotate(45deg) scale(0); opacity: 0; filter: blur(10px); }
+        }
+
+        .hint { 
+            position: absolute;
+            bottom: -60px;
+            color: #ff5c8a; 
+            font-weight: bold; 
+            font-size: 14px; 
+            text-align: center;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bear-box">
+        <span style="font-size: 80px;">🧸</span>
+        <span style="font-size: 30px; margin-top: -15px;">✉️</span>
+    </div>
+
+    <div id="mainContainer" class="main-container">
+        <div id="env" class="envelope" onclick="action()">
+            <div class="flap"></div>
+            <div class="bow"></div>
+            <div id="letter" class="letter">
+                <div class="letter-text">
+                    Em bé cụa chị ngoan nha chị nghĩ chị đang dành quá nhiều thời gian cho em. Chị cũng có 1 xíu cảm tình với em nhưng do chị không cảm nhận được sự hồi âm nên chị nghĩ bản thân nên dừng ở đây. <br><br> 
+                    Để tránh ảnh hưởng quá đến cảm xúc của chị. Vì mấy nay chị bị ảnh hưởng cực kỳ. Cảm ơn em đã nói chuyện với chị mấy ngày qua. Cảm ơn em nhiều lắm. <br><br> 
+                    Chị thật sự nghiêm túc 1:1 với em nhưng có lẽ mọi chuyện nên được đặt dấu chấm ở đây. <br><br>
+                    Chúc em tìm được người tốt ! Mong em sẽ học thật giỏi 
+                </div>
+            </div>
+            <div id="hint" class="hint">Click vô đây</div>
+        </div>
+    </div>
+
+    <script>
+        const container = document.getElementById('mainContainer');
+        const env = document.getElementById('env');
+        const hint = document.getElementById('hint');
+        const letter = document.getElementById('letter');
+
+        
+        setTimeout(() => {
+            container.style.display = 'flex';
+        }, 3500);
+
+        function action() {
+            if (!env.classList.contains('open')) {
+            
+                env.classList.add('open');
+                hint.innerText = "Chạm lần nữa đi...";
+            } else {
+             
+                env.classList.add('shatter-away');
+                hint.style.opacity = '0';
+            }
+        }
+    </script>
+</body>
+</html>
